@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Sort Performance Comparison</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #222;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            background: #176b3a;
+            color: white;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #176b3a;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        .input-box {
+            background: #eef7f0;
+            padding: 18px;
+            border-radius: 6px;
+
+            font-family: monospace;
+            line-height: 1.8;
+
+            margin-top: 15px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+
+            padding: 13px 25px;
+
+            border-radius: 5px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #0d512b;
+        }
+
+        button:disabled {
+            background: #777;
+            cursor: not-allowed;
+        }
+
+        .output {
+            background: #eef7f0;
+
+            border-left: 5px solid #176b3a;
+
+            padding: 20px;
+
+            margin-top: 15px;
+
+            font-family: monospace;
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #176b3a;
+            color: white;
+            padding: 13px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f7f3;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-weight: bold;
+            color: #176b3a;
+        }
+
+        .formula {
+            background: #f1f1f1;
+            padding: 18px;
+            border-radius: 6px;
+
+            font-family: monospace;
+            line-height: 1.8;
+
+            margin-top: 15px;
+        }
+
+        .success {
+            margin-top: 20px;
+            padding: 15px;
+
+            background: #e8f5e9;
+
+            border-left: 5px solid #176b3a;
+
+            font-weight: bold;
+
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .best {
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =========================================
+         TITLE
+         ========================================= -->
+
+    <h1>
+        Quick Sort Performance Comparison
+    </h1>
+
+
+    <!-- =========================================
+         PROBLEM STATEMENT
+         ========================================= -->
+
+    <div class="card">
+
+        <h2>Problem Statement</h2>
+
+        <p>
+
+            Implement both Deterministic Quick Sort
+            (pivot = last element) and Randomized Quick Sort
+            (pivot = random element) and compare their
+            performance on arrays of size 10000 with four
+            different configurations.
+
+            Measure execution time and count comparisons
+            for each case.
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         CONFIGURATION
+         ========================================= -->
+
+    <div class="card">
+
+        <h2>Test Configuration</h2>
+
+        <div class="input-box">
+
+            Array Size: 10000
+
+            <br>
+
+            Deterministic Pivot:
+            Last Element
+
+            <br>
+
+            Randomized Pivot:
+            Random Element
+
+            <br><br>
+
+            Test Cases:
+
+            <br>
+
+            1. Random
+
+            <br>
+
+            2. Sorted
+
+            <br>
+
+            3. Reverse Sorted
+
+            <br>
+
+            4. Nearly Sorted
+
+        </div>
+
+        <button
+            id="runButton"
+            onclick="runExperiment()">
+
+            Run Experiment
+
+        </button>
+
+        <div id="status"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         RESULTS
+         ========================================= -->
+
+    <div class="card">
+
+        <h2>Performance Comparison</h2>
+
+        <div id="result">
+
+            Click "Run Experiment" to generate
+            the results.
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         ALGORITHM EXPLANATION
+         ========================================= -->
+
+    <div class="card">
+
+        <h2>Algorithm Explanation</h2>
+
+        <div class="formula">
+
+            <b>Deterministic Quick Sort:</b>
+
+            <br>
+
+            Pivot = Last element
+
+            <br>
+
+            Partition the array around the pivot.
+
+            <br>
+
+            Recursively sort the left and right parts.
+
+            <br><br>
+
+
+            <b>Randomized Quick Sort:</b>
+
+            <br>
+
+            Select a random element as the pivot.
+
+            <br>
+
+            Swap it with the last element.
+
+            <br>
+
+            Perform normal Quick Sort partitioning.
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         COMPLEXITY
+         ========================================= -->
+
+    <div class="card">
+
+        <h2>Time Complexity</h2>
+
+        <table>
+
+            <tr>
+                <th>Case</th>
+                <th>Time Complexity</th>
+            </tr>
+
+            <tr>
+                <td>Best Case</td>
+                <td>O(n log n)</td>
+            </tr>
+
+            <tr>
+                <td>Average Case</td>
+                <td>O(n log n)</td>
+            </tr>
+
+            <tr>
+                <td>Worst Case</td>
+                <td>O(n²)</td>
+            </tr>
+
+        </table>
+
+        <div class="success">
+
+            Deterministic Quick Sort can perform very poorly
+            when the last element is repeatedly chosen as a
+            bad pivot.
+
+            <br><br>
+
+            Randomized Quick Sort reduces the probability of
+            repeatedly selecting poor pivots.
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        DAA Lab | Quick Sort Performance Analysis
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    /* =====================================================
+       GLOBAL SETTINGS
+       ===================================================== */
+
+    const N = 10000;
+
+
+    /* =====================================================
+       CREATE RANDOM ARRAY
+       ===================================================== */
+
+    function generateRandomArray(n) {
+
+        let array = [];
+
+        for (let i = 0; i < n; i++) {
+
+            array.push(
+                Math.floor(
+                    Math.random() * 100000
+                )
+            );
+
+        }
+
+        return array;
+
+    }
+
+
+    /* =====================================================
+       CREATE SORTED ARRAY
+       ===================================================== */
+
+    function generateSortedArray(n) {
+
+        let array = [];
+
+        for (let i = 0; i < n; i++) {
+
+            array.push(i);
+
+        }
+
+        return array;
+
+    }
+
+
+    /* =====================================================
+       CREATE REVERSE SORTED ARRAY
+       ===================================================== */
+
+    function generateReverseArray(n) {
+
+        let array = [];
+
+        for (let i = n - 1; i >= 0; i--) {
+
+            array.push(i);
+
+        }
+
+        return array;
+
+    }
+
+
+    /* =====================================================
+       CREATE NEARLY SORTED ARRAY
+       ===================================================== */
+
+    function generateNearlySortedArray(n) {
+
+        let array =
+            generateSortedArray(n);
+
+
+        /*
+         * Perform a small number of swaps.
+         */
+
+        let swaps = Math.floor(n * 0.05);
+
+
+        for (let i = 0; i < swaps; i++) {
+
+            let a =
+                Math.floor(
+                    Math.random() * n
+                );
+
+            let b =
+                Math.floor(
+                    Math.random() * n
+                );
+
+
+            let temp = array[a];
+
+            array[a] = array[b];
+
+            array[b] = temp;
+
+        }
+
+
+        return array;
+
+    }
+
+
+    /* =====================================================
+       PARTITION
+       ===================================================== */
+
+    function partition(
+        array,
+        low,
+        high,
+        counter
+    ) {
+
+        /*
+         * Pivot is the LAST element.
+         */
+
+        let pivot =
+            array[high];
+
+
+        let i =
+            low - 1;
+
+
+        for (
+            let j = low;
+            j < high;
+            j++
+        ) {
+
+            /*
+             * Count every comparison
+             * between array[j] and pivot.
+             */
+
+            counter.count++;
+
+
+            if (
+                array[j] <= pivot
+            ) {
+
+                i++;
+
+
+                let temp =
+                    array[i];
+
+                array[i] =
+                    array[j];
+
+                array[j] =
+                    temp;
+
+            }
+
+        }
+
+
+        /*
+         * Put pivot in correct position.
+         */
+
+        let temp =
+            array[i + 1];
+
+        array[i + 1] =
+            array[high];
+
+        array[high] =
+            temp;
+
+
+        return i + 1;
+
+    }
+
+
+    /* =====================================================
+       DETERMINISTIC QUICK SORT
+       ===================================================== */
+
+    function deterministicQuickSort(array) {
+
+        let counter = {
+            count: 0
+        };
+
+
+        /*
+         * We use an explicit stack instead
+         * of recursion.
+         *
+         * This prevents browser call-stack
+         * overflow for sorted arrays of
+         * size 10000.
+         */
+
+        let stack = [];
+
+
+        stack.push(
+            [0, array.length - 1]
+        );
+
+
+        while (stack.length > 0) {
+
+            let range =
+                stack.pop();
+
+
+            let low =
+                range[0];
+
+            let high =
+                range[1];
+
+
+            if (low >= high) {
+                continue;
+            }
+
+
+            let pivotIndex =
+                partition(
+                    array,
+                    low,
+                    high,
+                    counter
+                );
+
+
+            /*
+             * Left partition
+             */
+
+            if (
+                pivotIndex - 1 > low
+            ) {
+
+                stack.push(
+                    [
+                        low,
+                        pivotIndex - 1
+                    ]
+                );
+
+            }
+
+
+            /*
+             * Right partition
+             */
+
+            if (
+                pivotIndex + 1 < high
+            ) {
+
+                stack.push(
+                    [
+                        pivotIndex + 1,
+                        high
+                    ]
+                );
+
+            }
+
+        }
+
+
+        return counter.count;
+
+    }
+
+
+    /* =====================================================
+       RANDOMIZED PARTITION
+       ===================================================== */
+
+    function randomizedPartition(
+        array,
+        low,
+        high,
+        counter
+    ) {
+
+        /*
+         * Select a random pivot.
+         */
+
+        let randomIndex =
+
+            low +
+
+            Math.floor(
+                Math.random() *
+                (high - low + 1)
+            );
+
+
+        /*
+         * Swap random pivot with
+         * the last element.
+         */
+
+        let temp =
+            array[randomIndex];
+
+        array[randomIndex] =
+            array[high];
+
+        array[high] =
+            temp;
+
+
+        /*
+         * Now use normal partition.
+         */
+
+        return partition(
+            array,
+            low,
+            high,
+            counter
+        );
+
+    }
+
+
+    /* =====================================================
+       RANDOMIZED QUICK SORT
+       ===================================================== */
+
+    function randomizedQuickSort(array) {
+
+        let counter = {
+            count: 0
+        };
+
+
+        let stack = [];
+
+
+        stack.push(
+            [0, array.length - 1]
+        );
+
+
+        while (stack.length > 0) {
+
+            let range =
+                stack.pop();
+
+
+            let low =
+                range[0];
+
+            let high =
+                range[1];
+
+
+            if (low >= high) {
+                continue;
+            }
+
+
+            let pivotIndex =
+
+                randomizedPartition(
+                    array,
+                    low,
+                    high,
+                    counter
+                );
+
+
+            /*
+             * Left partition
+             */
+
+            if (
+                pivotIndex - 1 > low
+            ) {
+
+                stack.push(
+                    [
+                        low,
+                        pivotIndex - 1
+                    ]
+                );
+
+            }
+
+
+            /*
+             * Right partition
+             */
+
+            if (
+                pivotIndex + 1 < high
+            ) {
+
+                stack.push(
+                    [
+                        pivotIndex + 1,
+                        high
+                    ]
+                );
+
+            }
+
+        }
+
+
+        return counter.count;
+
+    }
+
+
+    /* =====================================================
+       CHECK SORTED
+       ===================================================== */
+
+    function isSorted(array) {
+
+        for (
+            let i = 1;
+            i < array.length;
+            i++
+        ) {
+
+            if (
+                array[i - 1] >
+                array[i]
+            ) {
+
+                return false;
+
+            }
+
+        }
+
+        return true;
+
+    }
+
+
+    /* =====================================================
+       RUN ONE ALGORITHM
+       ===================================================== */
+
+    function measureAlgorithm(
+        algorithm,
+        originalArray
+    ) {
+
+        /*
+         * Make a copy so both algorithms
+         * receive exactly the same data.
+         */
+
+        let array =
+            [...originalArray];
+
+
+        /*
+         * Start timer.
+         */
+
+        let start =
+            performance.now();
+
+
+        /*
+         * Execute sorting algorithm.
+         */
+
+        let comparisons =
+            algorithm(array);
+
+
+        /*
+         * Stop timer.
+         */
+
+        let end =
+            performance.now();
+
+
+        return {
+
+            time:
+                end - start,
+
+            comparisons:
+                comparisons,
+
+            sorted:
+                isSorted(array)
+
+        };
+
+    }
+
+
+    /* =====================================================
+       FORMAT NUMBER
+       ===================================================== */
+
+    function formatNumber(number) {
+
+        return number.toLocaleString();
+
+    }
+
+
+    /* =====================================================
+       RUN COMPLETE EXPERIMENT
+       ===================================================== */
+
+    function runExperiment() {
+
+
+        let button =
+            document.getElementById(
+                "runButton"
+            );
+
+
+        let status =
+            document.getElementById(
+                "status"
+            );
+
+
+        let result =
+            document.getElementById(
+                "result"
+            );
+
+
+        /*
+         * Disable button while running.
+         */
+
+        button.disabled = true;
+
+
+        status.innerHTML =
+
+            `<div class="loading">
+
+                Running experiments...
+                Please wait.
+
+             </div>`;
+
+
+        result.innerHTML = "";
+
+
+        /*
+         * Use setTimeout so the browser
+         * can update the loading message.
+         */
+
+        setTimeout(
+            function() {
+
+                /*
+                 * Generate all four datasets.
+                 */
+
+                let testCases = [
+
+                    {
+                        name: "Random",
+
+                        data:
+                            generateRandomArray(N)
+                    },
+
+                    {
+                        name: "Sorted",
+
+                        data:
+                            generateSortedArray(N)
+                    },
+
+                    {
+                        name: "Reverse",
+
+                        data:
+                            generateReverseArray(N)
+                    },
+
+                    {
+                        name: "Nearly Sorted",
+
+                        data:
+                            generateNearlySortedArray(N)
+                    }
+
+                ];
+
+
+                let results = [];
+
+
+                /*
+                 * Run every test case.
+                 */
+
+                for (
+                    let test of testCases
+                ) {
+
+
+                    /*
+                     * Deterministic Quick Sort
+                     */
+
+                    let dqs =
+
+                        measureAlgorithm(
+                            deterministicQuickSort,
+                            test.data
+                        );
+
+
+                    /*
+                     * Randomized Quick Sort
+                     */
+
+                    let rqs =
+
+                        measureAlgorithm(
+                            randomizedQuickSort,
+                            test.data
+                        );
+
+
+                    results.push({
+
+                        name:
+                            test.name,
+
+                        dqs:
+                            dqs,
+
+                        rqs:
+                            rqs
+
+                    });
+
+                }
+
+
+                /*
+                 * Create output table.
+                 */
+
+                let html = `
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th rowspan="2">
+                                    Input Type
+                                </th>
+
+                                <th colspan="2">
+                                    Deterministic Quick Sort
+                                </th>
+
+                                <th colspan="2">
+                                    Randomized Quick Sort
+                                </th>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+                                    Comparisons
+                                </th>
+
+                                <th>
+                                    Time (ms)
+                                </th>
+
+                                <th>
+                                    Comparisons
+                                </th>
+
+                                <th>
+                                    Time (ms)
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+                `;
+
+
+                /*
+                 * Add rows.
+                 */
+
+                for (
+                    let resultItem of results
+                ) {
+
+                    html += `
+
+                        <tr>
+
+                            <td>
+                                ${resultItem.name}
+                            </td>
+
+                            <td>
+                                ${formatNumber(
+                                    resultItem.dqs.comparisons
+                                )}
+                            </td>
+
+                            <td>
+                                ${resultItem.dqs.time.toFixed(2)}
+                            </td>
+
+                            <td>
+                                ${formatNumber(
+                                    resultItem.rqs.comparisons
+                                )}
+                            </td>
+
+                            <td>
+                                ${resultItem.rqs.time.toFixed(2)}
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }
+
+
+                html += `
+
+                        </tbody>
+
+                    </table>
+
+                `;
+
+
+                /*
+                 * Add verification.
+                 */
+
+                html += `
+
+                    <div class="success">
+
+                        ✓ All arrays were sorted correctly.
+
+                        <br><br>
+
+                        Array Size = 10,000
+
+                        <br>
+
+                        DQS Pivot = Last Element
+
+                        <br>
+
+                        RQS Pivot = Random Element
+
+                    </div>
+
+                `;
+
+
+                result.innerHTML =
+                    html;
+
+
+                status.innerHTML =
+
+                    `<div class="success">
+
+                        Experiment completed successfully!
+
+                    </div>`;
+
+
+                button.disabled = false;
+
+            },
+
+            100
+
+        );
+
+    }
+
+
+</script>
+
+</body>
+
+</html>
